@@ -169,6 +169,7 @@ try {
       '/demo/follow-ups',
       '/demo/analytics',
       '/demo/discover',
+      '/demo/organizations',
       '/demo/programs',
       '/demo/goals',
       '/demo/portfolio',
@@ -201,11 +202,11 @@ try {
         await js('document.querySelector(".guided .summaryGrid button:nth-child(3)").click()')
         await until('document.querySelectorAll(".guided [data-item]").length===28')
         await pressTour('Return to lesson')
-        await until('document.querySelector(".guided footer b")?.textContent==="Step 1 of 18"')
+        await until('document.querySelector(".guided footer b")?.textContent==="Step 1 of 19"')
         await pressTour('Next')
         await pressTour('Back')
-        for (let n = 1; n <= 18; n++) {
-          await until('document.querySelector(".guided footer b")?.textContent==="Step ' + n + ' of 18"')
+        for (let n = 1; n <= 19; n++) {
+          await until('document.querySelector(".guided footer b")?.textContent==="Step ' + n + ' of 19"')
           await wait(n === 1 ? 260 : 110)
           if ([1, 2, 4, 5, 12, 17].includes(n)) await snap('tour-' + width + '-' + n)
           const clipped = await js(
@@ -247,7 +248,7 @@ try {
             await pressTour('Save note')
             await until('document.querySelector(".guided .cd-detail").innerText.includes("Saved")')
           }
-          await pressTour(n === 18 ? 'Finish tour' : 'Next')
+          await pressTour(n === 19 ? 'Finish tour' : 'Next')
         }
         await until('!document.querySelector("dialog")')
         assert.equal(await js('localStorage.getItem("deck:/demo")'), before)
@@ -263,6 +264,21 @@ try {
           '5',
           '80%',
         ])
+      }
+      if (path === '/demo/organizations') {
+        await until('document.querySelectorAll(".org-card").length===8')
+        await js('document.querySelector(".org-card .org-watch").click()')
+        await until('document.querySelector(".org-card .org-watch")?.getAttribute("aria-pressed")==="true"')
+        await js('document.querySelector(".org-toolbar .org-watch").click()')
+        await until('document.querySelectorAll(".org-card").length===1')
+        await js('document.querySelector(".org-card .org-view").click()')
+        await until('!!document.querySelector(".org-profile")')
+        await js('document.querySelector(".org-profile .org-watch").click()')
+        await until('document.querySelector(".org-profile .org-watch")?.getAttribute("aria-pressed")==="false"')
+        await js('document.querySelector(".org-back").click()')
+        await until('!!document.querySelector(".org-toolbar")')
+        await js('document.querySelector(".org-toolbar .org-watch").click()')
+        await until('document.querySelectorAll(".org-card").length===8')
       }
       const overflow = await js('document.documentElement.scrollWidth-document.documentElement.clientWidth')
       if (overflow) errors.push(path + ' overflow ' + width + ': ' + overflow)

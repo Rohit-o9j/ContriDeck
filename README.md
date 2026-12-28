@@ -58,6 +58,7 @@ Open the [demo workspace](https://contri-deck.vercel.app/demo) and select **Work
 | --- | --- | --- |
 | Plan today's work | **Action inbox** | Prioritize assigned issues, review requests and reminders. Snooze work or archive it until something changes. |
 | Find a contribution | **Discover** | Search open issues, save opportunities and check the original discussion before starting. |
+| Compare target organizations | **Organizations** | Review your imported PR outcomes, open work and repository history by GitHub owner. Keep a private watchlist and jump into issue discovery. Rates describe your own imported data, not organization-wide acceptance. |
 | Catch up after a break | **Activity** | Review changes between imports and jump back to the relevant contribution. |
 | Prepare for GSoC | **Programs** | Track target organizations, research notes and milestones. Confirm dates against the [official timeline](https://developers.google.com/open-source/gsoc/timeline). |
 | Collect examples of your work | **Portfolio** | Bring contributions together for an application or project update. |

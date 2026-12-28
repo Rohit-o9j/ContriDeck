@@ -15,6 +15,7 @@ import { seed } from './demo'
 import Lists from './Lists'
 import Detail from './Detail'
 import Repos from './Repos'
+import Organizations from './Organizations'
 import Analytics from './Analytics'
 import Journey from './Journey'
 import type { Item, Prefs, Props } from './types'
@@ -75,6 +76,12 @@ const lessons = [
     'Measure progress',
     'Change the date range, then explore the chart and compare repositories. Export the filtered data from the toolbar. Merge rate uses completed PRs.',
     '.anTools select',
+  ],
+  [
+    'organizations',
+    'Compare your organization experience',
+    'Watch an owner, compare your own imported merge outcomes and open a card to see repository-level work. Rates describe your imported PRs, not organization-wide acceptance.',
+    '.org-watch',
   ],
   [
     'activity',
@@ -334,6 +341,8 @@ export function Tour({ close, light }: { close: () => void; light: boolean }) {
           />
         ) : page === 'repositories' || page === 'discover' ? (
           <Repos {...props} />
+        ) : page === 'organizations' ? (
+          <Organizations {...props} />
         ) : page === 'analytics' || page === 'insights' ? (
           <Analytics {...props} />
         ) : page === 'activity' ? (
@@ -408,7 +417,7 @@ export function Tour({ close, light }: { close: () => void; light: boolean }) {
 function PracticeSearch(p: Props) {
   const [value, set] = useState('')
   const links: [string, () => void][] = [
-    ...nav.slice(0, 14).map(([id, label]): [string, () => void] => [label, () => p.go(id)]),
+    ...nav.filter(([id]) => id !== 'help').map(([id, label]): [string, () => void] => [label, () => p.go(id)]),
     ...(p.prefs.views ?? []).map((v): [string, () => void] => [v.name, () => p.go(v.url)]),
     ...[...new Set(p.items.map((i) => i.repo))].map((r): [string, () => void] => [
       r,
