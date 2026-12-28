@@ -4,6 +4,8 @@ Notable changes to contriDeck are recorded here. Upcoming fixes and improvements
 
 ## [Unreleased]
 
+- Missing and malformed dates, and dates more than one hour in the future, show as `unknown` instead of `now`. A date up to one hour ahead still shows as `now`, because the clocks of GitHub and the user's computer can differ.
+
 ## [0.1.0] - 2026-12-28
 
 Initial public baseline of contriDeck, an MIT-licensed contribution workspace.
