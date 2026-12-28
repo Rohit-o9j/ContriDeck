@@ -26,6 +26,7 @@ import {
   Pin,
   ArrowRight,
   GitPullRequestDraft,
+  Building2,
 } from 'lucide-react'
 import { active, ago, assess, archived, asleep, outcomes } from './engine'
 import type { Item, Props } from './types'
@@ -36,6 +37,7 @@ export const nav = [
   ['issues', 'Issues', CircleDot],
   ['repositories', 'Repositories', BookMarked],
   ['discover', 'Discover', Compass],
+  ['organizations', 'Organizations', Building2],
   ['analytics', 'Analytics', ChartNoAxesColumn],
   ['activity', 'Activity', Activity],
   ['insights', 'Insights', Lightbulb],

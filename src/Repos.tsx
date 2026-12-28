@@ -393,6 +393,7 @@ function Discover(p: Props & { names: string[] }) {
       tag = arg.get('label') || '',
       lang = arg.get('lang') || ''
     if (p.demo) {
+      const ownerFilter = /^(?:org|user):([a-z0-9-]+)$/i.exec(key.trim())
       const rows = p.items
         .filter((i) => i.type === 'issue' && active(i))
         .map((i, k) => ({
@@ -408,7 +409,7 @@ function Discover(p: Props & { names: string[] }) {
             (!lang || lower(i.language ?? '') === lower(lang)) &&
             (arg.get('free') !== '1' || !i.assigned) &&
             (arg.get('recent') !== '1' || age(i.updated) <= 30) &&
-            lower(i.title + ' ' + i.repo).includes(lower(key)),
+            (ownerFilter ? lower(i.repo.split('/')[0]) === lower(ownerFilter[1]) : lower(i.title + ' ' + i.repo).includes(lower(key))),
         ),
       )
       return

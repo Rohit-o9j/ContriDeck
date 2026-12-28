@@ -26,6 +26,7 @@ import Detail from './Detail'
 import Journey from './Journey'
 import Analytics from './Analytics'
 import Repos from './Repos'
+import Organizations from './Organizations'
 import './focus.css'
 import { Tour } from './Tour'
 import { seed } from './demo'
@@ -475,15 +476,15 @@ function App() {
       <aside>
         <Brand />
         <div className="navScroll">
-          {nav.slice(0, 12).map(([k, l, I], n) => (
+          {nav.filter(([k]) => !['settings', 'notifications', 'help'].includes(k)).map(([k, l, I]) => (
             <div key={k}>
-              {[0, 2, 5, 9].includes(n) && (
+              {['overview', 'pull-requests', 'discover', 'programs'].includes(k) && (
                 <label>
-                  {n === 0 ? 'Workspace' : n === 2 ? 'Contributions' : n === 5 ? 'Explore' : 'Planning'}
+                  {k === 'overview' ? 'Workspace' : k === 'pull-requests' ? 'Contributions' : k === 'discover' ? 'Explore' : 'Planning'}
                 </label>
               )}
-              {n === 2 && side('health', 'PR health', centers[0][2])}
-              {side(k, l, I, n === 1 ? q.length : k === 'goals' ? deadlines.length : undefined)}
+              {k === 'pull-requests' && side('health', 'PR health', centers[0][2])}
+              {side(k, l, I, k === 'inbox' ? q.length : k === 'goals' ? deadlines.length : undefined)}
             </div>
           ))}
           {!!prefs.follow?.length && <label>Following</label>}
@@ -540,11 +541,11 @@ function App() {
           <b>
             {page === 'overview'
               ? label
-              : nav.slice(2, 5).some(([key]) => key === page)
+              : ['pull-requests', 'issues', 'repositories'].includes(page)
                 ? 'Contributions'
-                : nav.slice(5, 9).some(([key]) => key === page)
+                : ['discover', 'organizations', 'analytics', 'activity', 'insights'].includes(page)
                   ? 'Explore'
-                  : nav.slice(9, 12).some(([key]) => key === page)
+                  : ['programs', 'goals', 'portfolio'].includes(page)
                     ? 'Planning'
                     : 'Workspace'}
           </b>
@@ -620,6 +621,8 @@ function App() {
             <Lists {...props} />
           ) : ['repositories', 'discover'].includes(page) ? (
             <Repos key={page === 'discover' ? location.search.split('&item=')[0] : page} {...props} />
+          ) : page === 'organizations' ? (
+            <Organizations {...props} search={path.search} />
           ) : ['analytics', 'insights'].includes(page) ? (
             <Analytics {...props} />
           ) : page === 'activity' ? (
