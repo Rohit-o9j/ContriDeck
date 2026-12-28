@@ -60,6 +60,7 @@ export type Prefs = {
   theme?: string
   meta?: Record<string, Meta>
   follow?: string[]
+  organizationWatchlist?: string[]
   views?: { name: string; url: string }[]
   saved?: Item[]
   goals?: { title: string; date: string; done: boolean }[]
