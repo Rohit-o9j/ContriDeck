@@ -133,6 +133,18 @@ Both hosted options require `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` and a separat
 
 </details>
 
+## Help shape contriDeck
+
+New contributors are welcome! If you are preparing for GSoC or just getting started with open source, there are focused tasks that do not require access to a real GitHub account.
+
+- [Good first issues](https://github.com/SiddheshCodes4554/ContriDeck/labels/good%20first%20issue) · [Help wanted](https://github.com/SiddheshCodes4554/ContriDeck/labels/help%20wanted)
+- [Contribution guide](CONTRIBUTING.md) · [Public roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+### Contributors
+
+Thank you to everyone who improves contriDeck through code, documentation, testing and feedback. Meet the project's [GitHub contributors](https://github.com/SiddheshCodes4554/ContriDeck/graphs/contributors) and find a task to make your own contribution.
+
+
 ## Contributing
 
 The client uses **React, TypeScript and Vite**. The Node backend reads GitHub REST and GraphQL data. Start with the [architecture](docs/architecture.md) or [GitHub API notes](docs/github-api-feasibility.md), then run the checks relevant to your change.
